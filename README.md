@@ -4,10 +4,8 @@
 ![Framework](https://img.shields.io/badge/Framework-Symfony_7.3-lightgrey?style=for-the-badge&logo=symfony&logoColor=white&labelColor=black)
 ![Language](https://img.shields.io/badge/Made_with-PHP_8.3+-lightgrey?style=for-the-badge&logo=php&logoColor=white&labelColor=black)
 ![Search](https://img.shields.io/badge/DB-Meilisearch-lightgrey?style=for-the-badge&logo=meilisearch&logoColor=white&labelColor=black)
-![Docker](https://img.shields.io/badge/Docker-Ready-lightgrey?style=for-the-badge&logo=docker&logoColor=white&labelColor=black)
+![Podman](https://img.shields.io/badge/Podman-Ready-lightgrey?style=for-the-badge&logo=podman&logoColor=white&labelColor=black)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge&labelColor=black)
-![Last Commit](https://img.shields.io/github/last-commit/EduLoboM/Equinoxer?style=for-the-badge&logo=github&color=lightgrey&labelColor=black)
-![Stars](https://img.shields.io/github/stars/EduLoboM/Equinoxer?style=for-the-badge&color=lightgrey&logo=github&labelColor=black)
 ![CI](https://img.shields.io/github/actions/workflow/status/EduLoboM/Equinoxer/main.yml?style=for-the-badge&logo=github&label=CI&labelColor=black)
 
 > **Uma plataforma otimizada para rastreamento de drops e relíquias de Warframe.**
