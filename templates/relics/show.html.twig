@@ -36,7 +36,7 @@
         </li>
       {% else %}
         <div style="text-align: center; margin-top: 1rem; font-style: italic;">
-          Not a single drop :( If we are wrong try loading data
+          Not a single drop found :(
         </div>
       {% endfor %}
     </ul>
@@ -46,7 +46,7 @@
     <h2>Where to find (Locations)</h2>
     {% if rewards is empty %}
       <div style="text-align: center; margin-top: 1rem; font-style: italic;">
-        Not a single mission :( If we are wrong try loading data
+        Not a single mission found :(
       </div>
     {% else %}
       <ul>
@@ -72,4 +72,4 @@
       <a href="{{ path('home') }}" style="color: #fffdd0; text-decoration: none; font-size: 1.1rem; display: inline-block;">Back to Home</a>
   </div>
 
-  {% endblock %}
+{% endblock %}

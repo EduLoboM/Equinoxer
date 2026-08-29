@@ -3,8 +3,6 @@
 {% block title %}Equinoxer - {{ prime.name }}{% endblock %}
 
 {% block body %}
-
-
   <h1>{{ prime.name }}</h1>
 
   {% for part in parts %}
@@ -13,7 +11,7 @@
 
         {% if part.relics is empty %}
           <div style="text-align: center; margin-top: 1rem; font-style: italic;">
-            Not a single relic :( If we are wrong try loading data
+            Not a single relic found :(
           </div>
         {% else %}
           <ul>
@@ -35,7 +33,7 @@
                 <li>
                   <a href="/relics/{{ relic.slug }}">
                       <strong>{{ relic.name }}</strong>
-                      <span class="mission-info"><br>Not a single mission :( If we are wrong try loading data</span>
+                      <span class="mission-info"><br>Not a single mission found :(</span>
                   </a>
                 </li>
               {% endif %}

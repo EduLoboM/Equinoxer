@@ -37,17 +37,6 @@
             transform: scale(1.05);
             box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
         }
-        .btn-update {
-            background: transparent;
-            color: #fffdd0;
-            border: 2px solid #fffdd0;
-        }
-        .btn-update:hover {
-            background: #ffffff;
-            border-color: #fffdd0;
-            color: #0a0a14;
-            box-shadow: 0 0 15px rgba(255, 253, 208, 0.5);
-        }
     </style>
 {% endblock %}
 
@@ -63,14 +52,6 @@
             
             <a href="{{ path('relics_list') }}" class="btn">
                 <i class="fas fa-box-open"></i> Relics List
-            </a>
-
-            <a href="{{ path('run_update') }}" class="btn btn-update">
-                <i class="fas fa-sync"></i> Update Data
-            </a>
-
-            <a href="{{ path('run_load') }}" class="btn btn-update btn-load">
-                <i class="fas fa-database"></i> Load Data
             </a>
         </div>
     </div>

@@ -2,6 +2,11 @@
 
 {% block title %}Equinoxer - Relics List{% endblock %}
 
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/uFuzzy.iife.min.js') }}"></script>
+{% endblock %}
+
 {% block body %}
     <h1>EQUINOXER - Relics List</h1>
 
@@ -15,7 +20,7 @@
 
         <ul class="relics-list" id="relicsList">
             {% for relic in relics %}
-                <li class="relic-item" data-name="{{ relic.name|lower }}">
+                <li class="relic-item" data-name="{{ relic.name }}">
                     <a href="{{ path('relic_show', { slug: relic.slug }) }}">
                         {{ relic.name }}
                     </a>
@@ -26,32 +31,68 @@
         </ul>
         
         <div id="no-relics-msg" style="text-align: center; {% if relics|length > 0 %}display: none;{% endif %} margin-top: 20px; font-style: italic;">
-            Not a single relic :( If we are wrong try loading data
+            Not a single relic found :(
         </div>
     </section>
 
     <script>
-        document.getElementById('relicSearch').addEventListener('input', function(e) {
-            const term = e.target.value.toLowerCase();
-            const items = document.querySelectorAll('.relic-item');
-            let visibleCount = 0;
-            
-            items.forEach(item => {
-                const name = item.getAttribute('data-name');
-                if (name.includes(term)) {
-                    item.style.display = '';
-                    visibleCount++;
-                } else {
-                    item.style.display = 'none';
-                }
-            });
+        (function() {
+            const searchInput = document.getElementById('relicSearch');
+            const items = Array.from(document.querySelectorAll('.relic-item'));
+            const noRelicsMsg = document.getElementById('no-relics-msg');
+            const haystack = items.map(el => el.getAttribute('data-name') || el.textContent.trim());
 
-            const msg = document.getElementById('no-relics-msg');
-            if (visibleCount === 0) {
-                msg.style.display = 'block';
-            } else {
-                msg.style.display = 'none';
-            }
-        });
+            const uf = typeof uFuzzy !== 'undefined' ? new uFuzzy({
+                intraMode: 1,
+                intraSlice: [1, Infinity],
+                intraRules: function(p) {
+                    return {
+                        intraSlice: [1, Infinity],
+                        intraIns: 1,
+                        intraSub: 1,
+                        intraTrn: 1,
+                        intraDel: 1
+                    };
+                }
+            }) : null;
+
+            searchInput.addEventListener('input', function(e) {
+                const term = e.target.value.trim();
+
+                if (!term) {
+                    items.forEach(el => el.style.display = '');
+                    noRelicsMsg.style.display = items.length === 0 ? 'block' : 'none';
+                    return;
+                }
+
+                let matchIndices = new Set();
+
+                if (uf) {
+                    const [idxs] = uf.search(haystack, term);
+                    if (idxs && idxs.length > 0) {
+                        idxs.forEach(i => matchIndices.add(i));
+                    }
+                } else {
+                    const lowerTerm = term.toLowerCase();
+                    haystack.forEach((text, i) => {
+                        if (text.toLowerCase().includes(lowerTerm)) {
+                            matchIndices.add(i);
+                        }
+                    });
+                }
+
+                let visibleCount = 0;
+                items.forEach((item, index) => {
+                    if (matchIndices.has(index)) {
+                        item.style.display = '';
+                        visibleCount++;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                noRelicsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+            });
+        })();
     </script>
 {% endblock %}
