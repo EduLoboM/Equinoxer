@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Integration;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -15,11 +17,11 @@ class RelicsIntegrationTest extends WebTestCase
 
         $links = $crawler->filter('.relics-list a');
         if (0 === $links->count()) {
-            $this->markTestSkipped('No relics found in the list - Meilisearch may be empty');
+            $this->markTestSkipped('No relics found in JSON data');
         }
 
-        $link = $links->first()->link();
-        $crawler = $client->click($link);
+        $relicUrl = $links->first()->attr('href') ?? '';
+        $client->request('GET', $relicUrl);
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('h1');

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Unit\Controller;
 
 use App\Controller\RelicListController;
@@ -25,7 +27,7 @@ class RelicListControllerTest extends TestCase
             ->with('relics/list.html.twig', ['relics' => ['relic1', 'relic2']])
             ->willReturn('html content');
 
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
         $container->method('has')->willReturn(true);
         $container->method('get')->with('twig')->willReturn($twig);
 

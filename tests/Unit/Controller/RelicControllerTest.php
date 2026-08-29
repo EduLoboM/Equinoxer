@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Unit\Controller;
 
 use App\Controller\RelicController;
@@ -20,13 +22,13 @@ class RelicControllerTest extends TestCase
             ['planet' => 'Void', 'mission' => 'Hepit', 'gameMode' => 'Capture', 'rotation' => 'A', 'chance' => 14.29],
         ];
 
-        $loader = $this->createMock(JsonLoader::class);
+        $loader = $this->createStub(JsonLoader::class);
         $loader->method('load')->willReturn([$mockRelic]);
 
-        $search = $this->createMock(WarframeLoot::class);
+        $search = $this->createStub(WarframeLoot::class);
         $search->method('getMissionsForRelic')->willReturn($mockMissions);
 
-        $calculator = $this->createMock(DropEfficiencyCalculator::class);
+        $calculator = $this->createStub(DropEfficiencyCalculator::class);
         $calculator->method('calculateFromChanceStrings')
             ->willReturn(new DropEfficiencyResult(0.1429, 2, 0.07145));
 
@@ -38,7 +40,7 @@ class RelicControllerTest extends TestCase
              }))
              ->willReturn('ok');
 
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
         $container->method('has')->willReturn(true);
         $container->method('get')->with('twig')->willReturn($twig);
 

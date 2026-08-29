@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Integration;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -22,7 +24,7 @@ class ListsIntegrationTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('h1');
-        $this->assertAnySelectorTextContains('h1', 'Primes');
+        $this->assertSelectorTextContains('h1', 'Primes');
         $this->assertSelectorExists('.primes-list');
     }
 }

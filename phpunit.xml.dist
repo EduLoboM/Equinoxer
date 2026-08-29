@@ -15,7 +15,6 @@
         <ini name="error_reporting" value="-1" />
         <server name="SYMFONY_PHPUNIT_REMOVE" value="" />
         <server name="SYMFONY_PHPUNIT_VERSION" value="9.5" />
-        <server name="PANTHER_BROWSER" value="chrome" />
         <env name="KERNEL_CLASS" value="App\Kernel" />
         <env name="APP_ENV" value="test" force="true" />
     </php>
@@ -39,10 +38,4 @@
             <function>trigger_deprecation</function>
         </deprecationTrigger>
     </source>
-
-
-
-    <extensions>
-        <bootstrap class="Symfony\Component\Panther\ServerExtension" />
-    </extensions>
 </phpunit>

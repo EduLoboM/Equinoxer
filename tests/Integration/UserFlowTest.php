@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Tests\System;
+declare(strict_types=1);
+
+namespace App\Tests\Integration;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -21,18 +23,18 @@ class UserFlowTest extends WebTestCase
         // 3. Select a Prime
         $primeLinks = $crawler->filter('a[href^="/primes/"]');
         if (0 === $primeLinks->count()) {
-            $this->markTestSkipped('No primes found - Meilisearch may be empty');
+            $this->markTestSkipped('No primes found in JSON data');
         }
 
-        $link = $primeLinks->first()->link();
-        $crawler = $client->click($link);
+        $primeUrl = $primeLinks->first()->attr('href') ?? '';
+        $crawler = $client->request('GET', $primeUrl);
         $this->assertResponseIsSuccessful();
 
         // 4. Check details and maybe click a Relic
         $relicLinks = $crawler->filter('a[href^="/relics/"]');
         if ($relicLinks->count() > 0) {
-            $link = $relicLinks->first()->link();
-            $crawler = $client->click($link);
+            $relicUrl = $relicLinks->first()->attr('href') ?? '';
+            $client->request('GET', $relicUrl);
             $this->assertResponseIsSuccessful();
         }
     }

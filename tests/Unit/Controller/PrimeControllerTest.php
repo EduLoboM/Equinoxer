@@ -1,9 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Unit\Controller;
 
 use App\Controller\PrimeController;
 use App\Service\JsonLoader;
+use App\Service\PrimeService;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -13,13 +16,13 @@ class PrimeControllerTest extends TestCase
 {
     public function testList(): void
     {
-        $loader = $this->createMock(JsonLoader::class);
+        $loader = $this->createStub(JsonLoader::class);
         $loader->method('load')->willReturn([]);
 
         $twig = $this->createMock(Environment::class);
         $twig->expects($this->once())->method('render')->willReturn('ok');
 
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
         $container->method('has')->willReturn(true);
         $container->method('get')->with('twig')->willReturn($twig);
 
@@ -32,11 +35,11 @@ class PrimeControllerTest extends TestCase
 
     public function testShowNotFound(): void
     {
-        $primeService = $this->createMock(\App\Service\PrimeService::class);
+        $primeService = $this->createStub(PrimeService::class);
         $primeService->method('getPrimeDetails')->willReturn(null);
 
         $controller = new PrimeController();
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
         $controller->setContainer($container);
 
         $this->expectException(NotFoundHttpException::class);
