@@ -4,17 +4,20 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\ValueObject\WarframeItemName;
+
 class WarframeLoot
 {
-    private \Meilisearch\Client $client;
-    private \Psr\Log\LoggerInterface $logger;
+    /**
+     * In-memory indexed mission map: [slug => list of mission drop info].
+     *
+     * @var array<string, array<int, array<string, mixed>>>|null
+     */
+    private ?array $missionMap = null;
 
     public function __construct(
-        \Meilisearch\Client $client,
-        \Psr\Log\LoggerInterface $logger,
+        private JsonLoader $loader,
     ) {
-        $this->client = $client;
-        $this->logger = $logger;
     }
 
     /**
@@ -22,45 +25,95 @@ class WarframeLoot
      */
     public function getMissionsForRelic(string $relicName): array
     {
+        $map = $this->getMissionMap();
+
         $candidates = [
             $relicName,
             $relicName.' Relic',
             preg_replace('/ (Intact|Exceptional|Flawless|Radiant)$/', '', $relicName).' Relic',
         ];
 
-        $index = $this->client->index('mission_rewards');
-
         foreach ($candidates as $candidate) {
-            try {
-                $slug = (new \App\ValueObject\WarframeItemName($candidate))->getSlug();
-                $slug = preg_replace('/[^a-zA-Z0-9_-]/', '_', $slug);
+            $slug = (new WarframeItemName($candidate))->getSlug();
+            $slug = preg_replace('/[^a-zA-Z0-9_-]/', '_', $slug);
 
-                $document = $index->getDocument($slug);
-
-                if ($document) {
-                    $data = (array) $document;
-
-                    return $data['locations'] ?? [];
-                }
-            } catch (\Meilisearch\Exceptions\ApiException $e) {
-                if (isset($e->httpStatus) && 404 === $e->httpStatus) {
-                    // Document not found, try next candidate
-                    continue;
-                }
-                $this->logger->error('Meilisearch error fetching relic missions', [
-                    'relic' => $relicName,
-                    'candidate' => $candidate,
-                    'error' => $e->getMessage(),
-                ]);
-            } catch (\Throwable $e) {
-                $this->logger->critical('Unexpected error fetching relic missions', [
-                    'relic' => $relicName,
-                    'candidate' => $candidate,
-                    'error' => $e->getMessage(),
-                ]);
+            if (isset($map[$slug]) && !empty($map[$slug])) {
+                return $map[$slug];
             }
         }
 
         return [];
+    }
+
+    /**
+     * Builds and caches in-memory index from missionRewards.json.
+     *
+     * @return array<string, array<int, array<string, mixed>>>
+     */
+    private function getMissionMap(): array
+    {
+        if (null !== $this->missionMap) {
+            return $this->missionMap;
+        }
+
+        $raw = $this->loader->load('missionRewards.json');
+        $data = $raw['missionRewards'] ?? [];
+        $map = [];
+
+        if (!is_array($data)) {
+            $this->missionMap = [];
+
+            return [];
+        }
+
+        foreach ($data as $planet => $missions) {
+            if (!is_array($missions)) {
+                continue;
+            }
+            foreach ($missions as $mission => $missionData) {
+                if (!is_array($missionData)) {
+                    continue;
+                }
+                $rewards = $missionData['rewards'] ?? [];
+                if (!is_array($rewards)) {
+                    continue;
+                }
+                $gameMode = $missionData['gameMode'] ?? 'Unknown';
+
+                foreach ($rewards as $rotation => $items) {
+                    if (!is_array($items)) {
+                        continue;
+                    }
+                    foreach ($items as $item) {
+                        if (!is_array($item)) {
+                            continue;
+                        }
+                        $itemName = (string) ($item['itemName'] ?? '');
+                        if ('' === $itemName) {
+                            continue;
+                        }
+
+                        $slug = (new WarframeItemName($itemName))->getSlug();
+                        $slug = preg_replace('/[^a-zA-Z0-9_-]/', '_', $slug);
+
+                        if (!isset($map[$slug])) {
+                            $map[$slug] = [];
+                        }
+
+                        $map[$slug][] = [
+                            'planet' => $planet,
+                            'mission' => $mission,
+                            'rotation' => $rotation,
+                            'chance' => $item['chance'] ?? 0,
+                            'gameMode' => $gameMode,
+                        ];
+                    }
+                }
+            }
+        }
+
+        $this->missionMap = $map;
+
+        return $map;
     }
 }

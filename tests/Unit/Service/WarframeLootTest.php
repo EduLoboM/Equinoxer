@@ -1,39 +1,39 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Unit\Service;
 
+use App\Service\JsonLoader;
 use App\Service\WarframeLoot;
-use Meilisearch\Client;
-use Meilisearch\Endpoints\Indexes;
 use PHPUnit\Framework\TestCase;
 
 class WarframeLootTest extends TestCase
 {
     public function testGetMissionsForRelicReturnsLocations(): void
     {
-        $mockDocument = [
-            'id' => 'lith_g1',
-            'name' => 'Lith G1 Relic',
-            'locations' => [
-                [
-                    'planet' => 'Void',
-                    'mission' => 'Hepit',
-                    'rotation' => 'A',
-                    'chance' => 14.29,
-                    'gameMode' => 'Capture',
+        $loader = $this->createMock(JsonLoader::class);
+        $loader->method('load')
+            ->with('missionRewards.json')
+            ->willReturn([
+                'missionRewards' => [
+                    'Void' => [
+                        'Hepit' => [
+                            'gameMode' => 'Capture',
+                            'rewards' => [
+                                'A' => [
+                                    [
+                                        'itemName' => 'Lith G1 Relic (Intact)',
+                                        'chance' => 14.29,
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
-            ],
-        ];
+            ]);
 
-        $mockIndex = $this->createMock(Indexes::class);
-        $mockIndex->method('getDocument')->willReturn($mockDocument);
-
-        $mockClient = $this->createMock(Client::class);
-        $mockClient->method('index')->willReturn($mockIndex);
-
-        $mockLogger = $this->createMock(\Psr\Log\LoggerInterface::class);
-        $service = new WarframeLoot($mockClient, $mockLogger);
-
+        $service = new WarframeLoot($loader);
         $results = $service->getMissionsForRelic('Lith G1');
 
         $this->assertCount(1, $results);
@@ -45,18 +45,16 @@ class WarframeLootTest extends TestCase
 
     public function testGetMissionsForRelicReturnsEmptyOnNotFound(): void
     {
-        $mockIndex = $this->createMock(Indexes::class);
-        $mockIndex->method('getDocument')->willThrowException(new \Exception('Document not found'));
+        $loader = $this->createMock(JsonLoader::class);
+        $loader->method('load')
+            ->with('missionRewards.json')
+            ->willReturn([
+                'missionRewards' => [],
+            ]);
 
-        $mockClient = $this->createMock(Client::class);
-        $mockClient->method('index')->willReturn($mockIndex);
-
-        $mockLogger = $this->createMock(\Psr\Log\LoggerInterface::class);
-        $service = new WarframeLoot($mockClient, $mockLogger);
-
+        $service = new WarframeLoot($loader);
         $results = $service->getMissionsForRelic('Nonexistent Z9');
 
         $this->assertSame([], $results);
-        $this->assertEmpty($results);
     }
 }

@@ -13,30 +13,18 @@ use PHPUnit\Framework\TestCase;
 
 class PrimeServiceTest extends TestCase
 {
-    private JsonLoader&\PHPUnit\Framework\MockObject\MockObject $jsonLoader;
-    private WarframeLoot&\PHPUnit\Framework\MockObject\MockObject $warframeLoot;
-    private DropEfficiencyCalculator&\PHPUnit\Framework\MockObject\MockObject $calculator;
-    private PrimeService $primeService;
-
-    protected function setUp(): void
-    {
-        $this->jsonLoader = $this->createMock(JsonLoader::class);
-        $this->warframeLoot = $this->createMock(WarframeLoot::class);
-        $this->calculator = $this->createMock(DropEfficiencyCalculator::class);
-
-        $this->primeService = new PrimeService(
-            $this->jsonLoader,
-            $this->warframeLoot,
-            $this->calculator
-        );
-    }
-
     public function testGetPrimeDetailsReturnsNullWhenNotFound(): void
     {
-        $this->jsonLoader->method('load')
+        $jsonLoader = $this->createStub(JsonLoader::class);
+        $warframeLoot = $this->createStub(WarframeLoot::class);
+        $calculator = $this->createStub(DropEfficiencyCalculator::class);
+
+        $jsonLoader->method('load')
             ->willReturn([]);
 
-        $result = $this->primeService->getPrimeDetails('unknown-slug');
+        $primeService = new PrimeService($jsonLoader, $warframeLoot, $calculator);
+
+        $result = $primeService->getPrimeDetails('unknown-slug');
 
         $this->assertNull($result);
     }
@@ -70,18 +58,24 @@ class PrimeServiceTest extends TestCase
             1.5 // score
         );
 
-        $this->jsonLoader->method('load')
+        $jsonLoader = $this->createStub(JsonLoader::class);
+        $warframeLoot = $this->createStub(WarframeLoot::class);
+        $calculator = $this->createStub(DropEfficiencyCalculator::class);
+
+        $jsonLoader->method('load')
             ->willReturn([$primeData]);
-        $this->jsonLoader->method('findRelicsByItem')
+        $jsonLoader->method('findRelicsByItem')
             ->willReturn($relicData);
 
-        $this->warframeLoot->method('getMissionsForRelic')
+        $warframeLoot->method('getMissionsForRelic')
             ->willReturn($missionData);
 
-        $this->calculator->method('calculateFromChanceStrings')
+        $calculator->method('calculateFromChanceStrings')
             ->willReturn($efficiencyResult);
 
-        $result = $this->primeService->getPrimeDetails($slug);
+        $primeService = new PrimeService($jsonLoader, $warframeLoot, $calculator);
+
+        $result = $primeService->getPrimeDetails($slug);
 
         $this->assertNotNull($result);
         $this->assertEquals($primeData, $result['prime']);

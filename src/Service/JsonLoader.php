@@ -4,118 +4,102 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use Meilisearch\Client;
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 class JsonLoader
 {
-    private Client $client;
-    private \Psr\Log\LoggerInterface $logger;
+    /**
+     * In-memory cache for loaded JSON files within the current request/process.
+     *
+     * @var array<string, array<mixed>>
+     */
+    private array $cache = [];
+
+    private LoggerInterface $logger;
     private string $dataDir;
 
     public function __construct(
-        Client $client,
-        \Psr\Log\LoggerInterface $logger,
         #[Autowire('%kernel.project_dir%/data')] string $dataDir,
+        ?LoggerInterface $logger = null,
     ) {
-        $this->client = $client;
-        $this->logger = $logger;
-        $this->dataDir = $dataDir;
+        $this->dataDir = rtrim($dataDir, '/');
+        $this->logger = $logger ?? new NullLogger();
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * Load and decode a JSON file from the data directory.
+     *
+     * @return array<mixed>
      */
     public function load(string $filename): array
     {
-        $indexName = $this->getIndexName($filename);
-        if (!$indexName) {
-            throw new \RuntimeException("Unknown file mapping for: {$filename}");
+        if (isset($this->cache[$filename])) {
+            return $this->cache[$filename];
         }
 
-        try {
-            $query = (new \Meilisearch\Contracts\DocumentsQuery())->setLimit(10000);
-            $result = $this->client->index($indexName)->getDocuments($query);
-            $hits = iterator_to_array($result);
-
-            if (empty($hits)) {
-                throw new \Exception('No hits found in Meilisearch, falling back to file.');
-            }
-
-            return array_map(function ($hit) {
-                return (array) $hit;
-            }, $hits);
-        } catch (\Throwable $e) {
-            $this->logger->warning('Meilisearch load failed, falling back to file', [
-                'index' => $indexName,
-                'error' => $e->getMessage(),
-            ]);
-
-            return $this->loadFromFile($filename);
-        }
-    }
-
-    /**
-     * @return array<int, array<string, mixed>>
-     */
-    private function loadFromFile(string $filename): array
-    {
         $path = $this->dataDir.'/'.$filename;
         if (!file_exists($path)) {
-            $this->logger->error('File not found for fallback', ['path' => $path]);
+            $this->logger->error('Data file not found', ['path' => $path]);
 
             return [];
         }
 
         $content = file_get_contents($path);
-        if (!$content) {
+        if (false === $content || '' === trim($content)) {
             return [];
         }
 
         try {
-            return json_decode($content, true, 512, JSON_THROW_ON_ERROR);
+            $data = json_decode($content, true, 512, JSON_THROW_ON_ERROR);
+            $this->cache[$filename] = is_array($data) ? $data : [];
+
+            return $this->cache[$filename];
         } catch (\JsonException $e) {
-            $this->logger->error('JSON decode error', ['error' => $e->getMessage()]);
+            $this->logger->error('JSON decode error', [
+                'file' => $filename,
+                'error' => $e->getMessage(),
+            ]);
 
             return [];
         }
     }
 
     /**
+     * Find relics containing a specific item reward in Relics_Normalized.json.
+     *
      * @return array<int, array<string, mixed>>
      */
     public function findRelicsByItem(string $itemName): array
     {
-        try {
-            $index = $this->client->index('relics');
-
-            $hits = $index->search($itemName, [
-                'attributesToRetrieve' => ['*'],
-                'limit' => 1000,
-            ])->getHits();
-
-            return $hits;
-        } catch (\Meilisearch\Exceptions\ApiException $e) {
-            // Index might not exist yet if no data loaded
-            if (isset($e->httpStatus) && 404 === $e->httpStatus) {
-                return [];
-            }
-            $this->logger->warning('Error searching relics index', ['error' => $e->getMessage()]);
-
-            return [];
-        } catch (\Throwable $e) {
-            $this->logger->error('Unexpected error searching relics', ['error' => $e->getMessage()]);
-
+        $needle = mb_strtolower(trim($itemName));
+        if ('' === $needle) {
             return [];
         }
-    }
 
-    private function getIndexName(string $filename): ?string
-    {
-        return match ($filename) {
-            'Primes_Normalized.json' => 'primes',
-            'Relics_Normalized.json' => 'relics',
-            default => null,
-        };
+        /** @var array<int, array<string, mixed>> $relics */
+        $relics = $this->load('Relics_Normalized.json');
+        $matched = [];
+
+        foreach ($relics as $relic) {
+            if (!isset($relic['rewards']) || !is_array($relic['rewards'])) {
+                continue;
+            }
+
+            foreach ($relic['rewards'] as $reward) {
+                if (!is_array($reward)) {
+                    continue;
+                }
+
+                $rewardItem = mb_strtolower((string) ($reward['item'] ?? ''));
+                if ('' !== $rewardItem && str_contains($rewardItem, $needle)) {
+                    $matched[] = $relic;
+                    break;
+                }
+            }
+        }
+
+        return $matched;
     }
 }
