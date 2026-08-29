@@ -1,6 +1,5 @@
 name: CI Pipeline
-run-name: 🧪 CI Pipeline Containerized - ${{ github.event.head_commit.message }}
-
+run-name: 🧪 CI Pipeline - ${{ github.event.head_commit.message }}
 
 on:
   push:
@@ -12,19 +11,10 @@ jobs:
   symfony-tests:
     runs-on: ubuntu-latest
 
-    services:
-      meilisearch:
-        image: getmeili/meilisearch:latest
-        ports:
-          - 7700:7700
-        env:
-          MEILI_ENV: development
-    
     env:
-      MEILISEARCH_URL: http://localhost:7700
-      MEILISEARCH_KEY: ''
       APP_ENV: test
-    
+      APP_SECRET: s$cretf0rt3st
+
     steps:
     - uses: actions/checkout@v4
 
@@ -32,27 +22,11 @@ jobs:
       uses: shivammathur/setup-php@v2
       with:
         php-version: '8.4'
-        extensions: ctype, iconv, intl, pdo_sqlite
+        extensions: ctype, iconv, intl
         coverage: pcov
 
     - name: Install Dependencies
       run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
-
-    - name: Wait for Meilisearch
-      run: |
-        for i in {1..30}; do
-          curl -s http://localhost:7700/health && break
-          echo "Waiting for Meilisearch..."
-          sleep 1
-        done
-
-    - name: Prepare Data
-      run: |
-        mkdir -p data
-        php bin/console app:load-data --env=test
-
-    - name: Install Chrome Driver
-      run: vendor/bin/bdi driver:chromedriver drivers/
 
     - name: Check Code Style
       run: vendor/bin/php-cs-fixer fix --dry-run --diff
@@ -61,7 +35,4 @@ jobs:
       run: vendor/bin/phpstan analyse --memory-limit=2G
 
     - name: Execute Tests (PHPUnit)
-      env:
-        PANTHER_NO_HEADLESS: 0
-        PANTHER_CHROME_DRIVER_BINARY: ./drivers/chromedriver
       run: php bin/phpunit --exclude-group api --coverage-text
