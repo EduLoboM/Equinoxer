@@ -8,6 +8,8 @@ use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Routing\Attribute\Route;
@@ -25,8 +27,20 @@ class HomeController extends AbstractController
     }
 
     #[Route('/run-update', name: 'run_update')]
-    public function runUpdate(KernelInterface $kernel): Response
-    {
+    public function runUpdate(
+        Request $request,
+        KernelInterface $kernel,
+        #[Autowire('%env(default::APP_UPDATE_TOKEN)%')] ?string $updateToken = null,
+    ): Response {
+        $providedToken = $request->query->getString('token');
+
+        if (empty($updateToken) || !hash_equals($updateToken, $providedToken)) {
+            return new Response(
+                'Access denied: invalid or missing update token. Set APP_UPDATE_TOKEN in your environment or update data via CLI: php bin/console app:update-data',
+                Response::HTTP_FORBIDDEN
+            );
+        }
+
         $application = new Application($kernel);
         $application->setAutoExit(false);
 
@@ -42,27 +56,6 @@ class HomeController extends AbstractController
         return $this->render('home/update_result.html.twig', [
             'output' => $content,
             'title' => 'DATA UPDATE RESULT',
-        ]);
-    }
-
-    #[Route('/run-load', name: 'run_load')]
-    public function runLoad(KernelInterface $kernel): Response
-    {
-        $application = new Application($kernel);
-        $application->setAutoExit(false);
-
-        $input = new ArrayInput([
-            'command' => 'app:load-data',
-        ]);
-
-        $output = new BufferedOutput();
-        $application->run($input, $output);
-
-        $content = $output->fetch();
-
-        return $this->render('home/update_result.html.twig', [
-            'output' => $content,
-            'title' => 'DATA LOAD RESULT',
         ]);
     }
 }

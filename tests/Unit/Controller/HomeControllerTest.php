@@ -1,11 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Unit\Controller;
 
 use App\Controller\HomeController;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\KernelInterface;
 use Twig\Environment;
 
 class HomeControllerTest extends TestCase
@@ -29,5 +33,16 @@ class HomeControllerTest extends TestCase
 
         $this->assertInstanceOf(Response::class, $response);
         $this->assertEquals('content', $response->getContent());
+    }
+
+    public function testRunUpdateFailsWhenTokenInvalidOrMissing(): void
+    {
+        $kernel = $this->createMock(KernelInterface::class);
+        $request = new Request();
+
+        $controller = new HomeController();
+        $response = $controller->runUpdate($request, $kernel, 'secret_token');
+
+        $this->assertEquals(Response::HTTP_FORBIDDEN, $response->getStatusCode());
     }
 }

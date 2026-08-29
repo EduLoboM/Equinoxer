@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Integration;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -13,11 +15,15 @@ class HomeIntegrationTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1', 'Welcome to Equinoxer');
-        $this->assertSelectorExists('.btn-update');
+        $this->assertSelectorExists('a[href="/primes"]');
+        $this->assertSelectorExists('a[href="/relics"]');
     }
 
-    public function testRunUpdateRouteExists(): void
+    public function testRunUpdateWithoutTokenIsForbidden(): void
     {
-        $this->markTestSkipped('Skipping actual update run in integration test to avoid side effects/slowness.');
+        $client = static::createClient();
+        $client->request('GET', '/run-update');
+
+        $this->assertResponseStatusCodeSame(403);
     }
 }
