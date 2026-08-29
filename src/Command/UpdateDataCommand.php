@@ -14,22 +14,19 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 #[AsCommand(
     name: 'app:update-data',
-    description: 'Fetches data from Warframe API, indexes to Meilisearch, and exports to JSON',
+    description: 'Fetches data from Warframe API and updates local JSON files in data/',
 )]
 class UpdateDataCommand extends Command
 {
     private HttpClientInterface $httpClient;
-    private \Meilisearch\Client $meiliClient;
     private string $dataDir;
 
     public function __construct(
         HttpClientInterface $httpClient,
-        \Meilisearch\Client $meiliClient,
         #[Autowire('%kernel.project_dir%/data')] string $dataDir,
     ) {
         $this->httpClient = $httpClient;
-        $this->meiliClient = $meiliClient;
-        $this->dataDir = $dataDir;
+        $this->dataDir = rtrim($dataDir, '/');
         parent::__construct();
     }
 
@@ -87,9 +84,6 @@ class UpdateDataCommand extends Command
 
             $output->writeln('All API fetches successful. Processing data...');
 
-            $output->writeln('Processing Mission Rewards...');
-            $this->indexMissionRewards($missionRewardsData, $output);
-
             $output->writeln('Processing Relics...');
             $relics = $this->processRelics($relicItems, $dropsMap, $output);
 
@@ -135,78 +129,6 @@ class UpdateDataCommand extends Command
 
             return null;
         }
-    }
-
-    /**
-     * @param array<string, mixed> $jsonData
-     */
-    private function indexMissionRewards(array $jsonData, OutputInterface $output): void
-    {
-        $data = $jsonData['missionRewards'] ?? [];
-        $indexData = [];
-
-        foreach ($data as $planet => $missions) {
-            if (!is_array($missions)) {
-                continue;
-            }
-            foreach ($missions as $mission => $missionData) {
-                $rewards = $missionData['rewards'] ?? [];
-                if (!is_array($rewards)) {
-                    continue;
-                }
-                foreach ($rewards as $rotation => $items) {
-                    if (!is_array($items)) {
-                        continue;
-                    }
-                    foreach ($items as $item) {
-                        $itemName = $item['itemName'] ?? '';
-                        if (!$itemName) {
-                            continue;
-                        }
-
-                        $slug = (new WarframeItemName($itemName))->getSlug();
-                        $slug = preg_replace('/[^a-zA-Z0-9_-]/', '_', $slug);
-
-                        if (!isset($indexData[$slug])) {
-                            $indexData[$slug] = [
-                                'id' => $slug,
-                                'name' => $itemName,
-                                'locations' => [],
-                            ];
-                        }
-
-                        $indexData[$slug]['locations'][] = [
-                            'planet' => $planet,
-                            'mission' => $mission,
-                            'rotation' => $rotation,
-                            'chance' => $item['chance'] ?? 0,
-                            'gameMode' => $missionData['gameMode'] ?? 'Unknown',
-                        ];
-                    }
-                }
-            }
-        }
-
-        $documents = array_values($indexData);
-
-        $index = $this->meiliClient->index('mission_rewards');
-
-        $task = $index->deleteAllDocuments();
-        $this->meiliClient->waitForTask($task['taskUid']);
-
-        $task = $index->updateSettings([
-            'searchableAttributes' => ['name'],
-            'filterableAttributes' => ['name'],
-        ]);
-        $this->meiliClient->waitForTask($task['taskUid']);
-
-        $chunks = array_chunk($documents, 1000);
-        foreach ($chunks as $chunk) {
-            $task = $index->addDocuments($chunk, 'id');
-            $this->meiliClient->waitForTask($task['taskUid']);
-        }
-
-        $output->writeln(sprintf('   Indexed mission rewards for %d items.', count($documents)));
     }
 
     /**
@@ -368,22 +290,7 @@ class UpdateDataCommand extends Command
 
         usort($relics, fn ($a, $b) => strcmp($a['name'], $b['name']));
 
-        $index = $this->meiliClient->index('relics');
-
-        $task = $index->deleteAllDocuments();
-        $this->meiliClient->waitForTask($task['taskUid']);
-
-        $task = $index->updateSettings([
-            'searchableAttributes' => ['name', 'rewards.item'],
-            'filterableAttributes' => ['name'],
-            'sortableAttributes' => ['name'],
-        ]);
-        $this->meiliClient->waitForTask($task['taskUid']);
-
-        $task = $index->addDocuments($relics, 'slug');
-        $this->meiliClient->waitForTask($task['taskUid']);
-
-        $output->writeln(sprintf('   Indexed %d relics into Meilisearch.', count($relics)));
+        $output->writeln(sprintf('   Processed %d relics.', count($relics)));
 
         return $relics;
     }
@@ -445,22 +352,7 @@ class UpdateDataCommand extends Command
 
         usort($primes, fn ($a, $b) => strcmp($a['name'], $b['name']));
 
-        $index = $this->meiliClient->index('primes');
-
-        $task = $index->deleteAllDocuments();
-        $this->meiliClient->waitForTask($task['taskUid']);
-
-        $task = $index->updateSettings([
-            'searchableAttributes' => ['name', 'parts.name'],
-            'filterableAttributes' => ['name', 'slug'],
-            'sortableAttributes' => ['name'],
-        ]);
-        $this->meiliClient->waitForTask($task['taskUid']);
-
-        $task = $index->addDocuments($primes, 'slug');
-        $this->meiliClient->waitForTask($task['taskUid']);
-
-        $output->writeln(sprintf('   Indexed %d primes into Meilisearch.', count($primes)));
+        $output->writeln(sprintf('   Processed %d primes.', count($primes)));
 
         return $primes;
     }
@@ -472,6 +364,10 @@ class UpdateDataCommand extends Command
      */
     private function exportToJson(array $relics, array $primes, array $missionRewardsData, OutputInterface $output): void
     {
+        if (!is_dir($this->dataDir)) {
+            mkdir($this->dataDir, 0777, true);
+        }
+
         file_put_contents(
             $this->dataDir.'/Relics_Normalized.json',
             json_encode($relics, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
