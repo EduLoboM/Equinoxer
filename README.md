@@ -3,185 +3,145 @@
 ![Theme](https://img.shields.io/badge/Theme-Warframe-lightgrey?style=for-the-badge&labelColor=black)
 ![Framework](https://img.shields.io/badge/Framework-Symfony_7.3-lightgrey?style=for-the-badge&logo=symfony&logoColor=white&labelColor=black)
 ![Language](https://img.shields.io/badge/Made_with-PHP_8.3+-lightgrey?style=for-the-badge&logo=php&logoColor=white&labelColor=black)
-![Search](https://img.shields.io/badge/DB-Meilisearch-lightgrey?style=for-the-badge&logo=meilisearch&logoColor=white&labelColor=black)
-![Podman](https://img.shields.io/badge/Podman-Ready-lightgrey?style=for-the-badge&logo=podman&logoColor=white&labelColor=black)
+![Search](https://img.shields.io/badge/Search-uFuzzy-lightgrey?style=for-the-badge&logoColor=white&labelColor=black)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge&labelColor=black)
 ![CI](https://img.shields.io/github/actions/workflow/status/EduLoboM/Equinoxer/main.yml?style=for-the-badge&logo=github&label=CI&labelColor=black)
 
-> **Uma plataforma otimizada para rastreamento de drops e relíquias de Warframe.**
+> **Uma plataforma leve e otimizada para rastreamento de drops e relíquias de Warframe.**
 
-**Equinoxer** é uma aplicação web desenvolvida em **PHP 8.3+ / Symfony 7.3**, criada para fornecer aos jogadores de Warframe uma maneira rápida, limpa e eficiente de planejar seus farms de itens Prime com o fator de eficiência que te da a melhor missão para farmar uma relíquia específica com base na chance de drop e tempo médio da rotação te informando a rotação mais eficiente para farmar a relíquia.
+**Equinoxer** é uma aplicação web desenvolvida em **PHP 8.3+ / Symfony 7.3 + Twig**, criada para fornecer aos jogadores de Warframe uma maneira rápida, limpa e eficiente de planejar seus farms de itens Prime. A aplicação calcula o fator de eficiência de drop que indica a missão e rotação mais eficientes para farmar uma relíquia específica com base na probabilidade e tempo médio de ciclo.
 
-A interface utiliza uma estética moderna "Sci-Fi" com cores neon (Azul/Amarelo) inspirada na identidade visual do jogo e no warframe equinox prime, focando em usabilidade e performance.
+A interface utiliza uma estética moderna "Sci-Fi" inspirada na identidade visual do jogo e no Warframe Equinox Prime, focando em usabilidade, simplicidade e máxima performance.
+
+---
 
 ## 🎯 Funcionalidades Principais
 
-O projeto resolve o problema de navegar por wikis desatualizadas ou lentas, centralizando dados da API oficial e da comunidade.
-
-| Feature de Jogo | Tecnologia / Implementação | Descrição |
+| Feature | Tecnologia / Implementação | Descrição |
 | :--- | :--- | :--- |
-| **Busca de Relíquias** | `Meilisearch` | Listagem completa de relíquias com busca instantânea e filtragem por era (Lith, Meso, Neo, Axi). |
-| **Cálculo de Eficiência** | `DropEfficiencyCalculator` | Algoritmo que determina a melhor missão para farmar uma relíquia específica com base na chance de drop e tempo médio. |
-| **Primes Tracker** | `Data Aggregation` | Visualização de todos os Warframes e armas Prime, com links diretos para as relíquias de seus componentes. |
-| **Atualização Automática** | `Console Command` | Sistema de comandos (`app:update-data`, `app:load-data`) que sincroniza o banco de dados com a API `warframestat.us`. |
+| **Busca de Relíquias e Primes** | `uFuzzy` (Client-Side) | Filtragem instantânea no browser com tolerância a erros e typos em tokens curtos (Axi, Neo, Forma, Lith). Sem backend de busca. |
+| **Cálculo de Eficiência de Drop** | `DropEfficiencyCalculator` | Algoritmo que calcula a probabilidade acumulada por ciclo e determina a missão e rotação ideais de farm. |
+| **Primes & Relics Tracker** | `JsonLoader` | Catálogo completo em JSON local (`data/`) sem necessidade de banco de dados relacional ou search engines pesadas. |
+| **Atualização de Dados** | `Console Command` | Comando CLI (`php bin/console app:update-data`) que sincroniza diretamente os arquivos JSON com a API oficial da comunidade (`warframestat.us`). |
+
+---
 
 ## 🏗️ Arquitetura do Sistema
 
-O fluxo de dados segue uma estrutura MVC padrão do Symfony com Meilisearch como search engine:
+O fluxo de dados segue uma estrutura MVC enxuta do Symfony, lendo dados diretamente de arquivos JSON com cache em memória por request:
 
 ```mermaid
 graph LR
-
-    User["Usuário"]:::user --> Browser[Browser]:::client
-    Browser --> Nginx["Nginx"]:::proxy
-    Nginx --> Controller["Controller (Symfony)"]:::process
-    
-    subgraph Docker["Docker Compose"]
-        subgraph Backend["PHP-FPM"]
-            Controller --> Service["Services"]:::logic
-            Service --> JsonLoader["JsonLoader"]:::data
-        end
-        JsonLoader --> Meilisearch["Meilisearch"]:::search
-    end
-
-    Controller --> Template["Twig Templates"]:::view
-    Template --> Nginx
+    User["Usuário"] --> Browser["Browser (HTML/CSS + uFuzzy)"]
+    Browser --> Controller["Symfony Controller"]
+    Controller --> Service["Services (JsonLoader / WarframeLoot / DropEfficiencyCalculator)"]
+    Service --> JSON["JSON Storage (data/)"]
+    Controller --> Twig["Twig Templates"]
+    Twig --> Browser
 ```
+
+---
 
 ## 🚀 Como Executar
 
-### Com Docker (Recomendado)
-
-```bash
-git clone https://github.com/EduLoboM/Equinoxer.git
-cd Equinoxer
-
-# Suba os containers
-docker compose up -d
-
-# Carregue os dados no Meilisearch
-docker compose exec app php bin/console app:update-data
-docker compose exec app php bin/console app:load-data
-
-# Acesse em http://localhost:8080
-```
-
-### Sem Docker (Desenvolvimento Local)
+### 1. Desenvolvimento Local (Recomendado)
 
 #### Requisitos
-
-* **PHP** 8.3+
+* **PHP** 8.3+ (extensões: `ctype`, `iconv`, `intl`)
 * **Composer**
-* **Symfony CLI**
-* **Meilisearch** rodando em `localhost:7700`
+* **Symfony CLI** (ou servidor embutido do PHP)
 
-#### Instalação
+#### Instalação e Execução
 
 ```bash
 git clone https://github.com/EduLoboM/Equinoxer.git
 cd Equinoxer
+
+# Instale as dependências
 composer install
 
-# Configure as variáveis de ambiente
-cp .env .env.local
-# Edite .env.local com MEILISEARCH_URL e MEILISEARCH_KEY
-
-# Atualize e carregue os dados
-php bin/console app:update-data
-php bin/console app:load-data
-
-# Inicie o servidor
+# Inicie o servidor com Symfony CLI
 symfony server:start
+
+# Ou inicie com o servidor embutido do PHP
+php -S 127.0.0.1:8000 -t public
 ```
+
+Acesse em: `http://localhost:8000`
+
+---
+
+### 2. Com Docker (1 Container Único)
+
+```bash
+# Suba o container da aplicação
+docker compose up -d
+
+# Acesse em http://localhost:8000
+```
+
+---
+
+## 🔄 Atualização dos Dados de Warframe
+
+A aplicação consome 3 arquivos JSON localizados no diretório `data/`:
+* `Primes_Normalized.json`
+* `Relics_Normalized.json`
+* `missionRewards.json`
+
+Para atualizar a base com os dados mais recentes da API `warframestat.us`:
+
+```bash
+php bin/console app:update-data
+```
+
+### Automação via GitHub Actions
+O repositório inclui o workflow [`.github/workflows/update-data.yml`](.github/workflows/update-data.yml) que roda automaticamente todo **dia 1 de cada mês** (às 00:00 UTC), atualizando os arquivos JSON e fazendo commit das novidades. Também pode ser disparado manualmente pela aba **Actions** do GitHub.
+
+---
 
 ## 📚 Estrutura do Projeto
 
 ```
 src/
 ├── Command/
-│   ├── LoadDataCommand.php       # Carrega dados no Meilisearch
-│   └── UpdateDataCommand.php     # Baixa dados da API warframestat.us
+│   └── UpdateDataCommand.php         # Atualiza os JSONs locais a partir da API
 ├── Config/
-│   └── MeilisearchConfig.php     # Configuração do cliente Meilisearch
+│   └── IgnoredResources.php          # Lista de recursos/componentes ignorados
 ├── Controller/
-│   ├── HomeController.php        # Página inicial
-│   ├── PrimeController.php       # Listagem e detalhes de Primes
-│   ├── RelicController.php       # Detalhes de Relíquias
-│   └── RelicListController.php   # Listagem de Relíquias
+│   ├── HomeController.php            # Página inicial e status
+│   ├── PrimeController.php           # Listagem e detalhes de Primes
+│   ├── RelicController.php           # Detalhes de Relíquias e drops
+│   └── RelicListController.php       # Listagem de Relíquias
 ├── DTO/
-│   ├── DropEfficiencyResult.php  # Resultado do cálculo de eficiência
-│   ├── MissionDrop.php           # Dados de drop de missão
-│   └── RelicDrop.php             # Dados de drop de relíquia
+│   └── DropEfficiencyResult.php      # Resultado tipado do cálculo de eficiência
 ├── Service/
-│   ├── DropEfficiencyCalculator.php  # Cálculo de eficiência de farm
-│   ├── JsonLoader.php                # Interface com Meilisearch
-│   ├── PrimeService.php              # Lógica de manipulação de Primes
-│   └── WarframeLoot.php              # Lógica de drop tables
+│   ├── DropEfficiencyCalculator.php  # Algoritmo de cálculo de eficiência de drop
+│   ├── JsonLoader.php                # Leitura e cache em memória dos JSONs
+│   ├── PrimeService.php              # Agregação de Primes, componentes e relíquias
+│   └── WarframeLoot.php              # Mapeamento e lookup de missões por relíquia
 └── ValueObject/
-    └── WarframeItemName.php      # Value object para nomes de itens
+    └── WarframeItemName.php          # Normalização e parsing de nomes/tiers de relíquias
 ```
 
-## 🧪 Testes
+---
 
-O projeto possui uma suíte completa de testes organizados em 4 categorias:
+## 🧪 Testes e Qualidade de Código
 
-| Tipo | Descrição | Tecnologia |
-| :--- | :--- | :--- |
-| **Unit** | Testes isolados de Services, DTOs e ValueObjects | PHPUnit |
-| **Integration** | Testes de rotas HTTP e renderização de templates | WebTestCase |
-| **System** | Testes E2E simulando interação real do usuário | Panther + Chrome |
-| **Api** | Testes que dependem de chamadas à API externa | PHPUnit (excluídos no CI) |
-
-### Executar Testes
+A suíte de testes utiliza **PHPUnit** com testes unitários focados em serviços e cálculos, e **WebTestCase** para verificação das rotas HTML:
 
 ```bash
-# Todos os testes (exceto API)
-php bin/phpunit --exclude-group api
+# Executar todos os testes
+php bin/phpunit
 
-# Apenas testes unitários
-php bin/phpunit tests/Unit
-
-# Apenas testes de integração
-php bin/phpunit tests/Integration
-
-# Com cobertura de código
-php bin/phpunit --coverage-text
-```
-
-### Análise Estática
-
-```bash
-# PHPStan (Level max)
+# Análise estática com PHPStan (Nível 6)
 composer analyse
 
-# PHP-CS-Fixer
+# Verificação de padrões de código com PHP-CS-Fixer
 vendor/bin/php-cs-fixer fix --dry-run --diff
 ```
 
-## 🔄 CI/CD
-
-O projeto utiliza **GitHub Actions** com o seguinte pipeline:
-
-1. **Setup** - PHP 8.4, Meilisearch service
-2. **Install** - Composer dependencies
-3. **Prepare** - Carregar dados no Meilisearch
-4. **Style** - PHP-CS-Fixer (dry-run)
-5. **Analyse** - PHPStan (level max)
-6. **Test** - PHPUnit com cobertura
-
-## 🔧 Destaques Técnicos
-
-### HTTP Cache Headers
-
-Todas as páginas públicas utilizam cache HTTP com `SharedMaxAge` (1h para CDN) e `MaxAge` (5min para browser), permitindo escalabilidade sem infraestrutura adicional:
-
-### Meilisearch como Database + Search Engine
-
-Uso do Meilisearch tanto como banco de dados primário quanto como search engine, eliminando a necessidade de um RDBMS tradicional:
-- **Armazenamento de documentos** JSON-native para primes e relics
-- **Busca full-text** com typo-tolerance
-- **Filtragem instantânea** por atributos (tier, era)
-- **Paginação eficiente** com limite de 10k documentos
+---
 
 ## 📸 Screenshots
 
@@ -231,5 +191,5 @@ Uso do Meilisearch tanto como banco de dados primário quanto como search engine
 <p align="center">
 Desenvolvido com 💖 por <b>Eduardo Lôbo Moreira</b>.
 <br>
-<i>Inspirado pelo melhor Warframe Equinox Prime.</i>
+<i>Inspirado pelo Warframe Equinox Prime.</i>
 </p>
