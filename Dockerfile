@@ -1,12 +1,7 @@
-FROM docker.io/library/php:8.3-fpm-alpine
+FROM php:8.3-cli-alpine
 
 # Install system dependencies
 RUN apk add --no-cache \
-    acl \
-    fcgi \
-    file \
-    gettext \
-    git \
     icu-dev \
     libzip-dev \
     zip
@@ -18,7 +13,7 @@ RUN docker-php-ext-configure intl && docker-php-ext-install \
     zip
 
 # Install Composer
-COPY --from=docker.io/library/composer:latest /usr/bin/composer /usr/bin/composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 # Set working directory
 WORKDIR /var/www/html
@@ -35,5 +30,6 @@ COPY . .
 # Run composer scripts (auto-scripts)
 RUN composer run-script post-install-cmd
 
-# Permissions
-RUN chown -R www-data:www-data var
+EXPOSE 8000
+
+CMD ["php", "-S", "0.0.0.0:8000", "-t", "public"]
