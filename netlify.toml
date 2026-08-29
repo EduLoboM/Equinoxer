@@ -1,0 +1,7 @@
+[build]
+  publish = "dist"
+  command = "composer install --no-dev --prefer-dist --no-progress && php bin/console app:export-static --output-dir=dist"
+
+[build.environment]
+  PHP_VERSION = "8.3"
+  APP_ENV = "prod"
