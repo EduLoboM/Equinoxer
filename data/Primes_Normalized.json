@@ -26,6 +26,32 @@
         ]
     },
     {
+        "name": "Afentis Prime",
+        "slug": "afentis_prime",
+        "parts": [
+            {
+                "name": "Barrel",
+                "count": 1
+            },
+            {
+                "name": "Blade",
+                "count": 1
+            },
+            {
+                "name": "Blueprint",
+                "count": 1
+            },
+            {
+                "name": "Handle",
+                "count": 1
+            },
+            {
+                "name": "Orokin Cell",
+                "count": 10
+            }
+        ]
+    },
+    {
         "name": "Afuris Prime",
         "slug": "afuris_prime",
         "parts": [
@@ -345,6 +371,28 @@
             },
             {
                 "name": "Stock",
+                "count": 1
+            }
+        ]
+    },
+    {
+        "name": "Athodai Prime",
+        "slug": "athodai_prime",
+        "parts": [
+            {
+                "name": "Barrel",
+                "count": 1
+            },
+            {
+                "name": "Blueprint",
+                "count": 1
+            },
+            {
+                "name": "Orokin Cell",
+                "count": 10
+            },
+            {
+                "name": "Receiver",
                 "count": 1
             }
         ]
@@ -2566,6 +2614,32 @@
         ]
     },
     {
+        "name": "Perigale Prime",
+        "slug": "perigale_prime",
+        "parts": [
+            {
+                "name": "Barrel",
+                "count": 1
+            },
+            {
+                "name": "Blueprint",
+                "count": 1
+            },
+            {
+                "name": "Orokin Cell",
+                "count": 10
+            },
+            {
+                "name": "Receiver",
+                "count": 1
+            },
+            {
+                "name": "Stock",
+                "count": 1
+            }
+        ]
+    },
+    {
         "name": "Phantasma Prime",
         "slug": "phantasma_prime",
         "parts": [
@@ -2798,6 +2872,28 @@
             {
                 "name": "Receiver",
                 "count": 1
+            }
+        ]
+    },
+    {
+        "name": "Sarofang Prime",
+        "slug": "sarofang_prime",
+        "parts": [
+            {
+                "name": "Blade",
+                "count": 1
+            },
+            {
+                "name": "Blueprint",
+                "count": 1
+            },
+            {
+                "name": "Handle",
+                "count": 1
+            },
+            {
+                "name": "Orokin Cell",
+                "count": 15
             }
         ]
     },
@@ -3071,6 +3167,32 @@
             },
             {
                 "name": "Stock",
+                "count": 1
+            }
+        ]
+    },
+    {
+        "name": "Styanax Prime",
+        "slug": "styanax_prime",
+        "parts": [
+            {
+                "name": "Blueprint",
+                "count": 1
+            },
+            {
+                "name": "Chassis",
+                "count": 1
+            },
+            {
+                "name": "Neuroptics",
+                "count": 1
+            },
+            {
+                "name": "Orokin Cell",
+                "count": 5
+            },
+            {
+                "name": "Systems",
                 "count": 1
             }
         ]
@@ -3574,6 +3696,32 @@
             {
                 "name": "Orokin Cell",
                 "count": 1
+            },
+            {
+                "name": "Systems",
+                "count": 1
+            }
+        ]
+    },
+    {
+        "name": "Voruna Prime",
+        "slug": "voruna_prime",
+        "parts": [
+            {
+                "name": "Blueprint",
+                "count": 1
+            },
+            {
+                "name": "Chassis",
+                "count": 1
+            },
+            {
+                "name": "Neuroptics",
+                "count": 1
+            },
+            {
+                "name": "Orokin Cell",
+                "count": 5
             },
             {
                 "name": "Systems",
