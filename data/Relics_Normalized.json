@@ -540,6 +540,42 @@
         ]
     },
     {
+        "name": "Axi A23",
+        "slug": "axi_a23",
+        "rewards": [
+            {
+                "item": "Aksomati Prime Link",
+                "rarity": "Uncommon",
+                "chance": 10
+            },
+            {
+                "item": "Protea Prime Neuroptics Blueprint",
+                "rarity": "Uncommon",
+                "chance": 20
+            },
+            {
+                "item": "Burston Prime Barrel",
+                "rarity": "Uncommon",
+                "chance": 20
+            },
+            {
+                "item": "Burston Prime Stock",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            },
+            {
+                "item": "Velox Prime Receiver",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            },
+            {
+                "item": "Forma Blueprint",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            }
+        ]
+    },
+    {
         "name": "Axi A3",
         "slug": "axi_a3",
         "rewards": [
@@ -7478,6 +7514,42 @@
                 "rarity": "Uncommon",
                 "chance": 23.33,
                 "item": "Unknown"
+            }
+        ]
+    },
+    {
+        "name": "Lith B12",
+        "slug": "lith_b12",
+        "rewards": [
+            {
+                "item": "Baza Prime Stock",
+                "rarity": "Uncommon",
+                "chance": 10
+            },
+            {
+                "item": "Ivara Prime Blueprint",
+                "rarity": "Uncommon",
+                "chance": 20
+            },
+            {
+                "item": "Velox Prime Blueprint",
+                "rarity": "Uncommon",
+                "chance": 20
+            },
+            {
+                "item": "Aksomati Prime Receiver",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            },
+            {
+                "item": "Braton Prime Barrel",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            },
+            {
+                "item": "Forma Blueprint",
+                "rarity": "Uncommon",
+                "chance": 25.33
             }
         ]
     },
@@ -16595,6 +16667,42 @@
         ]
     },
     {
+        "name": "Meso I3",
+        "slug": "meso_i3",
+        "rewards": [
+            {
+                "item": "Ivara Prime Chassis Blueprint",
+                "rarity": "Uncommon",
+                "chance": 10
+            },
+            {
+                "item": "Baza Prime Blueprint",
+                "rarity": "Uncommon",
+                "chance": 20
+            },
+            {
+                "item": "Protea Prime Systems Blueprint",
+                "rarity": "Uncommon",
+                "chance": 20
+            },
+            {
+                "item": "Aksomati Prime Blueprint",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            },
+            {
+                "item": "Burston Prime Blueprint",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            },
+            {
+                "item": "Forma Blueprint",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            }
+        ]
+    },
+    {
         "name": "Meso K1",
         "slug": "meso_k1",
         "rewards": [
@@ -19980,6 +20088,42 @@
                 "rarity": "Uncommon",
                 "chance": 23.33,
                 "item": "Unknown"
+            }
+        ]
+    },
+    {
+        "name": "Meso V16",
+        "slug": "meso_v16",
+        "rewards": [
+            {
+                "item": "Velox Prime Barrel",
+                "rarity": "Uncommon",
+                "chance": 10
+            },
+            {
+                "item": "Ivara Prime Systems Blueprint",
+                "rarity": "Uncommon",
+                "chance": 20
+            },
+            {
+                "item": "Okina Prime Handle",
+                "rarity": "Uncommon",
+                "chance": 20
+            },
+            {
+                "item": "Baza Prime Receiver",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            },
+            {
+                "item": "Burston Prime Stock",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            },
+            {
+                "item": "Forma Blueprint",
+                "rarity": "Uncommon",
+                "chance": 25.33
             }
         ]
     },
@@ -24880,6 +25024,42 @@
         ]
     },
     {
+        "name": "Neo O4",
+        "slug": "neo_o4",
+        "rewards": [
+            {
+                "item": "Okina Prime Blueprint",
+                "rarity": "Uncommon",
+                "chance": 10
+            },
+            {
+                "item": "Baza Prime Barrel",
+                "rarity": "Uncommon",
+                "chance": 20
+            },
+            {
+                "item": "Braton Prime Blueprint",
+                "rarity": "Uncommon",
+                "chance": 20
+            },
+            {
+                "item": "Ivara Prime Neuroptics Blueprint",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            },
+            {
+                "item": "Protea Prime Blueprint",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            },
+            {
+                "item": "Forma Blueprint",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            }
+        ]
+    },
+    {
         "name": "Neo P1",
         "slug": "neo_p1",
         "rewards": [
@@ -24948,6 +25128,42 @@
                 "rarity": "Uncommon",
                 "chance": 23.33,
                 "item": "Unknown"
+            }
+        ]
+    },
+    {
+        "name": "Neo P11",
+        "slug": "neo_p11",
+        "rewards": [
+            {
+                "item": "Protea Prime Chassis Blueprint",
+                "rarity": "Uncommon",
+                "chance": 10
+            },
+            {
+                "item": "Aksomati Prime Barrel",
+                "rarity": "Uncommon",
+                "chance": 20
+            },
+            {
+                "item": "Braton Prime Receiver",
+                "rarity": "Uncommon",
+                "chance": 20
+            },
+            {
+                "item": "Okina Prime Blade",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            },
+            {
+                "item": "Burston Prime Receiver",
+                "rarity": "Uncommon",
+                "chance": 25.33
+            },
+            {
+                "item": "Forma Blueprint",
+                "rarity": "Uncommon",
+                "chance": 25.33
             }
         ]
     },
