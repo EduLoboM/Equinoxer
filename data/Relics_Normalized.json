@@ -544,34 +544,34 @@
         "slug": "axi_a23",
         "rewards": [
             {
-                "item": "Aksomati Prime Link",
-                "rarity": "Uncommon",
-                "chance": 10
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
             },
             {
-                "item": "Protea Prime Neuroptics Blueprint",
                 "rarity": "Uncommon",
-                "chance": 20
+                "chance": 13,
+                "item": "Unknown"
             },
             {
-                "item": "Burston Prime Barrel",
                 "rarity": "Uncommon",
-                "chance": 20
+                "chance": 13,
+                "item": "Unknown"
             },
             {
-                "item": "Burston Prime Stock",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             },
             {
-                "item": "Velox Prime Receiver",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             },
             {
-                "item": "Forma Blueprint",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             }
         ]
     },
@@ -830,6 +830,42 @@
     {
         "name": "Axi B1",
         "slug": "axi_b1",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
+        "name": "Axi B10",
+        "slug": "axi_b10",
         "rewards": [
             {
                 "rarity": "Rare",
@@ -1226,6 +1262,42 @@
     {
         "name": "Axi C11",
         "slug": "axi_c11",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
+        "name": "Axi C12",
+        "slug": "axi_c12",
         "rewards": [
             {
                 "rarity": "Rare",
@@ -3924,6 +3996,42 @@
         ]
     },
     {
+        "name": "Axi N14",
+        "slug": "axi_n14",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
         "name": "Axi N2",
         "slug": "axi_n2",
         "rewards": [
@@ -5371,6 +5479,42 @@
     {
         "name": "Axi S20",
         "slug": "axi_s20",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
+        "name": "Axi S21",
+        "slug": "axi_s21",
         "rewards": [
             {
                 "rarity": "Rare",
@@ -7122,6 +7266,42 @@
         ]
     },
     {
+        "name": "Lith A13",
+        "slug": "lith_a13",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
         "name": "Lith A2",
         "slug": "lith_a2",
         "rewards": [
@@ -7522,34 +7702,34 @@
         "slug": "lith_b12",
         "rewards": [
             {
-                "item": "Baza Prime Stock",
-                "rarity": "Uncommon",
-                "chance": 10
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
             },
             {
-                "item": "Ivara Prime Blueprint",
                 "rarity": "Uncommon",
-                "chance": 20
+                "chance": 13,
+                "item": "Unknown"
             },
             {
-                "item": "Velox Prime Blueprint",
                 "rarity": "Uncommon",
-                "chance": 20
+                "chance": 13,
+                "item": "Unknown"
             },
             {
-                "item": "Aksomati Prime Receiver",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             },
             {
-                "item": "Braton Prime Barrel",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             },
             {
-                "item": "Forma Blueprint",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             }
         ]
     },
@@ -8024,6 +8204,42 @@
     {
         "name": "Lith C14",
         "slug": "lith_c14",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
+        "name": "Lith C15",
+        "slug": "lith_c15",
         "rewards": [
             {
                 "rarity": "Rare",
@@ -10362,6 +10578,42 @@
         ]
     },
     {
+        "name": "Lith L8",
+        "slug": "lith_l8",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
         "name": "Lith M1",
         "slug": "lith_m1",
         "rewards": [
@@ -12527,6 +12779,42 @@
         ]
     },
     {
+        "name": "Lith S19",
+        "slug": "lith_s19",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
         "name": "Lith S2",
         "slug": "lith_s2",
         "rewards": [
@@ -12558,6 +12846,42 @@
             {
                 "rarity": "Uncommon",
                 "chance": 13,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
+        "name": "Lith S20",
+        "slug": "lith_s20",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
                 "item": "Unknown"
             }
         ]
@@ -14939,6 +15263,42 @@
         ]
     },
     {
+        "name": "Meso C11",
+        "slug": "meso_c11",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
         "name": "Meso C2",
         "slug": "meso_c2",
         "rewards": [
@@ -15515,6 +15875,42 @@
         ]
     },
     {
+        "name": "Meso D9",
+        "slug": "meso_d9",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
         "name": "Meso E1",
         "slug": "meso_e1",
         "rewards": [
@@ -15733,6 +16129,42 @@
     {
         "name": "Meso E7",
         "slug": "meso_e7",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
+        "name": "Meso E8",
+        "slug": "meso_e8",
         "rewards": [
             {
                 "rarity": "Rare",
@@ -16671,34 +17103,34 @@
         "slug": "meso_i3",
         "rewards": [
             {
-                "item": "Ivara Prime Chassis Blueprint",
-                "rarity": "Uncommon",
-                "chance": 10
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
             },
             {
-                "item": "Baza Prime Blueprint",
                 "rarity": "Uncommon",
-                "chance": 20
+                "chance": 13,
+                "item": "Unknown"
             },
             {
-                "item": "Protea Prime Systems Blueprint",
                 "rarity": "Uncommon",
-                "chance": 20
+                "chance": 13,
+                "item": "Unknown"
             },
             {
-                "item": "Aksomati Prime Blueprint",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             },
             {
-                "item": "Burston Prime Blueprint",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             },
             {
-                "item": "Forma Blueprint",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             }
         ]
     },
@@ -16957,6 +17389,42 @@
     {
         "name": "Meso K8",
         "slug": "meso_k8",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
+        "name": "Meso K9",
+        "slug": "meso_k9",
         "rewards": [
             {
                 "rarity": "Rare",
@@ -20096,34 +20564,70 @@
         "slug": "meso_v16",
         "rewards": [
             {
-                "item": "Velox Prime Barrel",
-                "rarity": "Uncommon",
-                "chance": 10
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
             },
             {
-                "item": "Ivara Prime Systems Blueprint",
                 "rarity": "Uncommon",
-                "chance": 20
+                "chance": 13,
+                "item": "Unknown"
             },
             {
-                "item": "Okina Prime Handle",
                 "rarity": "Uncommon",
-                "chance": 20
+                "chance": 13,
+                "item": "Unknown"
             },
             {
-                "item": "Baza Prime Receiver",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             },
             {
-                "item": "Burston Prime Stock",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             },
             {
-                "item": "Forma Blueprint",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
+        "name": "Meso V17",
+        "slug": "meso_v17",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
             }
         ]
     },
@@ -21856,6 +22360,78 @@
         ]
     },
     {
+        "name": "Neo C10",
+        "slug": "neo_c10",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
+        "name": "Neo C11",
+        "slug": "neo_c11",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
         "name": "Neo C2",
         "slug": "neo_c2",
         "rewards": [
@@ -23260,6 +23836,42 @@
         ]
     },
     {
+        "name": "Neo H5",
+        "slug": "neo_h5",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
         "name": "Neo I1",
         "slug": "neo_i1",
         "rewards": [
@@ -23370,6 +23982,42 @@
     {
         "name": "Neo K1",
         "slug": "neo_k1",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
+        "name": "Neo K10",
+        "slug": "neo_k10",
         "rewards": [
             {
                 "rarity": "Rare",
@@ -24664,6 +25312,42 @@
         ]
     },
     {
+        "name": "Neo N25",
+        "slug": "neo_n25",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
         "name": "Neo N3",
         "slug": "neo_n3",
         "rewards": [
@@ -25028,34 +25712,34 @@
         "slug": "neo_o4",
         "rewards": [
             {
-                "item": "Okina Prime Blueprint",
-                "rarity": "Uncommon",
-                "chance": 10
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
             },
             {
-                "item": "Baza Prime Barrel",
                 "rarity": "Uncommon",
-                "chance": 20
+                "chance": 13,
+                "item": "Unknown"
             },
             {
-                "item": "Braton Prime Blueprint",
                 "rarity": "Uncommon",
-                "chance": 20
+                "chance": 13,
+                "item": "Unknown"
             },
             {
-                "item": "Ivara Prime Neuroptics Blueprint",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             },
             {
-                "item": "Protea Prime Blueprint",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             },
             {
-                "item": "Forma Blueprint",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             }
         ]
     },
@@ -25136,34 +25820,34 @@
         "slug": "neo_p11",
         "rewards": [
             {
-                "item": "Protea Prime Chassis Blueprint",
-                "rarity": "Uncommon",
-                "chance": 10
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
             },
             {
-                "item": "Aksomati Prime Barrel",
                 "rarity": "Uncommon",
-                "chance": 20
+                "chance": 13,
+                "item": "Unknown"
             },
             {
-                "item": "Braton Prime Receiver",
                 "rarity": "Uncommon",
-                "chance": 20
+                "chance": 13,
+                "item": "Unknown"
             },
             {
-                "item": "Okina Prime Blade",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             },
             {
-                "item": "Burston Prime Receiver",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             },
             {
-                "item": "Forma Blueprint",
                 "rarity": "Uncommon",
-                "chance": 25.33
+                "chance": 23.33,
+                "item": "Unknown"
             }
         ]
     },
@@ -26901,6 +27585,42 @@
         ]
     },
     {
+        "name": "Neo V13",
+        "slug": "neo_v13",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
         "name": "Neo V2",
         "slug": "neo_v2",
         "rewards": [
@@ -27299,6 +28019,42 @@
     {
         "name": "Neo Y1",
         "slug": "neo_y1",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
+        "name": "Neo Y2",
+        "slug": "neo_y2",
         "rewards": [
             {
                 "rarity": "Rare",

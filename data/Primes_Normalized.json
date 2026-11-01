@@ -806,6 +806,32 @@
         ]
     },
     {
+        "name": "Citrine Prime",
+        "slug": "citrine_prime",
+        "parts": [
+            {
+                "name": "Blueprint",
+                "count": 1
+            },
+            {
+                "name": "Chassis",
+                "count": 1
+            },
+            {
+                "name": "Neuroptics",
+                "count": 1
+            },
+            {
+                "name": "Orokin Cell",
+                "count": 5
+            },
+            {
+                "name": "Systems",
+                "count": 1
+            }
+        ]
+    },
+    {
         "name": "Cobra & Crane Prime",
         "slug": "cobra__crane_prime",
         "parts": [
@@ -846,6 +872,32 @@
             {
                 "name": "Orokin Cell",
                 "count": 10
+            },
+            {
+                "name": "Receiver",
+                "count": 1
+            },
+            {
+                "name": "Stock",
+                "count": 1
+            }
+        ]
+    },
+    {
+        "name": "Corufell Prime",
+        "slug": "corufell_prime",
+        "parts": [
+            {
+                "name": "Blueprint",
+                "count": 1
+            },
+            {
+                "name": "Handle",
+                "count": 1
+            },
+            {
+                "name": "Orokin Cell",
+                "count": 15
             },
             {
                 "name": "Receiver",
@@ -3116,6 +3168,32 @@
             {
                 "name": "Pouch",
                 "count": 2
+            }
+        ]
+    },
+    {
+        "name": "Steflos Prime",
+        "slug": "steflos_prime",
+        "parts": [
+            {
+                "name": "Barrel",
+                "count": 1
+            },
+            {
+                "name": "Blueprint",
+                "count": 1
+            },
+            {
+                "name": "Orokin Cell",
+                "count": 10
+            },
+            {
+                "name": "Receiver",
+                "count": 1
+            },
+            {
+                "name": "Stock",
+                "count": 1
             }
         ]
     },
