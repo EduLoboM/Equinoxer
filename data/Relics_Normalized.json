@@ -1332,6 +1332,42 @@
         ]
     },
     {
+        "name": "Axi C13",
+        "slug": "axi_c13",
+        "rewards": [
+            {
+                "rarity": "Rare",
+                "chance": 4,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 13,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            },
+            {
+                "rarity": "Uncommon",
+                "chance": 23.33,
+                "item": "Unknown"
+            }
+        ]
+    },
+    {
         "name": "Axi C2",
         "slug": "axi_c2",
         "rewards": [
